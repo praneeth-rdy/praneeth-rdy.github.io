@@ -1,6 +1,4 @@
 User-agent: *
 Disallow:
 Sitemap: https://praneeth-rdy.com/sitemap-index.xml
-Sitemap: https://praneeth-rdy.com/nxt/sitemap.xml
-Sitemap: https://praneeth-rdy.com/vibeboard/sitemap.xml
 Sitemap: https://praneeth-rdy.com/bw/sitemap.xml
