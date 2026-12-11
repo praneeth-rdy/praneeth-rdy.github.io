@@ -1,3 +1,4 @@
 User-agent: *
 Disallow:
-Sitemap: https://praneeth-rdy.github.io/sitemap-index.xml
+Sitemap: https://praneeth-rdy.com/sitemap-index.xml
+Sitemap: https://praneeth-rdy.com/nxt/sitemap.xml
