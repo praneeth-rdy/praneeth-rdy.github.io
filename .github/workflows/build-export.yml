@@ -37,3 +37,5 @@ jobs:
           publish_dir: ./public
           publish_branch: build
           force_orphan: true
+          # force_orphan wipes the branch, so write CNAME on every deploy or Pages drops the custom domain
+          cname: praneeth-rdy.com
