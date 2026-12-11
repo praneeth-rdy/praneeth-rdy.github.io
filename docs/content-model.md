@@ -4,12 +4,12 @@ All of the site's content lives in files under `src/content/`. Changing content 
 
 ## What content there is
 
-- **Experience**: one entry per organisation, with a status (current or completed), an optional kind (position of responsibility, open source), tags, a short description and a list of roles with dates. The home page shows the first four and a "Show More" button.
+- **Experience**: one entry per organisation, with a status (current or completed), a kind (full-time, internship, position of responsibility or open source), an optional tag type (position of responsibility, open source), tags, a short description and a list of roles with dates. The home page shows a panel for the current organisation with summary figures; the Experience page lists every entry except open-source ones, grouped by kind, newest first.
 - **Skills**: a row of technology logos on the home page. Each skill has a logo for the light theme and one for the dark theme; the name is stored but not shown.
-- **Projects**: cards with a cover image, title, description, optional organisation badge, optional confidential marker, small stack icons and link icons for repository, documentation and site. The home page shows the first two and a "Show More" button.
-- **Open source**: the Open Source page's intro, a quote, the programs taken part in (each with a link to the program), my own repositories and contributions to other projects. Until the contributions list has entries, that block shows a dashed placeholder box.
-- **Beyond work**: one entry per activity (boxing, volleyball, volunteering, guitar) with when, a summary, a "moment to keep", optional photos and links. Each activity shows two "Photo" placeholder tiles until its photos are added.
-- **Blog posts**: one folder per post containing the text and its images. The blog page lists posts newest first with category filter buttons made from the posts' categories.
+- **Projects**: cards with a cover image, title, description, optional organisation badge, optional confidential marker, small stack icons and link icons for repository, documentation and site. Projects marked as featured (the first three, in file order) get cards on the home page; the rest sit in a fold below them.
+- **Open source**: the Open Source page's intro, a quote, the programs taken part in (each with a link to the program), my own repositories and contributions to other projects. Star and fork counts and the contribution calendar come from GitHub automatically at build time. Until the contributions list has entries, that block shows a dashed note. The home page shows the repositories in a strip.
+- **Beyond work**: one entry per activity (currently boxing, artwork, guitar, volleyball and NSS volunteering) with when, a summary, a "moment to keep", optional photos and links. An entry can be marked as archive (shown with an "Archive" label) or ask for its photos to be shown whole instead of cropped. An activity without photos shows two "Photo" placeholder tiles.
+- **Blog posts**: one folder per post containing the text and its images. The blog page lists posts newest first with category filter buttons made from the posts' categories; the home page shows the two newest.
 - **Fixed assets**: the resume PDF, the site icon and the share image used for social previews.
 
 ## Where it lives
@@ -35,7 +35,7 @@ All of the site's content lives in files under `src/content/`. Changing content 
 
 **Hide a post.** Add `is_archived: true` to its header. The post disappears from the site, the list, the filters and the sitemap, and its page is no longer generated. Remove the line to bring it back.
 
-**Update the resume.** Replace the PDF in `static/` and update the file name in the intro section if it changed.
+**Update the resume.** Replace the PDF in `static/` and update the file name in the home introduction (`IntroAboutSection.tsx`) if it changed.
 
 Every image a file refers to must exist, or the site fails to build.
 
@@ -56,7 +56,7 @@ is_archived: false # optional; true hides the post entirely
 
 The Open Source intro and quote, the Beyond Work page intro (written in the page itself) and the activity moments, plus the guitar entry's dates and summary, are drafts awaiting the owner's review.
 
-Currently live: "Living Asynchronously". "Three Rounds" (boxing) is written and awaiting review. "My Journey at a Startup" is archived. "Adding CSS Styles in React" was a placeholder and was deleted.
+Currently live: "Living Asynchronously", "Three Rounds" (boxing; folder `my-boxing-journey`) and "Money Can't Buy What a Job Takes". "My Journey at a Startup" is archived. "Adding CSS Styles in React" was a placeholder and was deleted.
 
 ## Skill logo sources and licences
 
@@ -80,13 +80,17 @@ Not in the row: AWS EC2 (removed at the owner's request), React Native (its only
 
 ## For engineers
 
-The JSON file is exposed to GraphQL as a single `dataJson` node. Its types are declared explicitly in `gatsby-node.ts` so optional fields stay queryable even when no entry sets them; image path fields resolve to `File` nodes with `@fileByRelativePath` and are relative to the JSON file (`../images/...`).
+`miscellaneous.json` is exposed to GraphQL as a single `dataJson` node, `opensource.json` as a single `opensourceJson` node and `extracurriculars.json` as one `extracurricularsJson` node per entry. Its types are declared explicitly in `gatsby-node.ts` so optional fields stay queryable even when no entry sets them; image path fields resolve to `File` nodes with `@fileByRelativePath` and are relative to the JSON file (`../images/...`).
 
-`experience[]`: `org` (required), `orgLogo`, `status` (`Present` or `Completed`, required), `type` (`Position of Responsibility` or `Opensource`), `returnOffer` (boolean), `tags[]`, `description` (folds at 120 characters), `roles[] { title, start, end }` with free-text dates in the `Month 'YY` style. The `status` and `type` strings must equal the `ExperienceStatus` and `ExperienceType` enums in `src/types/content.ts`.
+`experience[]`: `org` (required), `orgLogo`, `status` (`Present` or `Completed`, required), `kind` (`full-time`, `internship`, `position-of-responsibility` or `open-source`, required; must equal the `ExperienceKind` enum), `type` (`Position of Responsibility` or `Opensource`), `returnOffer` (boolean), `tags[]`, `description` (folds at 120 characters), `roles[] { title, start, end }` with free-text dates in the `Month 'YY` style. The `status` and `type` strings must equal the `ExperienceStatus` and `ExperienceType` enums in `src/types/content.ts`.
 
 `skills[]`: `name`, `darkModeLogo`, `lightModeLogo`, `website`, all required. Logos render at 50px height.
 
-`projects[]`: `title` (required), `description` (folds at 300 characters), `confidential`, `associatedWith { org, logo }`, `stacks[]` (image paths; an empty array renders nothing), `attachments { repository?, documentation?, site? }`, `thumbnail` (falls back to the placeholder, which `ProjectsSection.tsx` queries). The former `dates` field was removed because nothing rendered it.
+`projects[]`: `title` (required), `description`, `confidential`, `featured` (boolean; the first three flagged get home cards), `associatedWith { org, logo }`, `stacks[]` (image paths; an empty array renders nothing), `attachments { repository?, documentation?, site? }`, `thumbnail` (falls back to the placeholder, which `FeaturedProjects.tsx` queries). The former `dates` field was removed because nothing rendered it.
+
+`opensource.json`: `intro`, `quote { text, author }`, `programs[] { name (required), year, role, work, link, logo }`, `repositories[] { name (required), repo, summary, stacks[], link }`, `contributions[] { project (required), title, summary, link }`. `repo` is `owner/name`; it drives the build-time star and fork fetch and the link on the home strip, and an entry without it (such as "Smaller repositories") is left off the home strip.
+
+`extracurriculars.json` (an array): `slug` and `title` (required; `slug` is the card's anchor id), `archived` (boolean), `photoFit` (`"contain"` to show photos whole), `when`, `summary`, `moment`, `images[]` (paths relative to the JSON file), `links[] { label, to }` (a `to` starting with `/` is an internal link). Card order follows the file.
 
 Blog frontmatter fields other than `is_archived` are inferred; `is_archived` is declared in the schema as `MarkdownRemarkFrontmatter { is_archived: Boolean }`, and both the page-creation query and the blog list query filter on `is_archived: { ne: true }`. Captions come from `gatsby-remark-images` with `showCaptions: true`, which uses the image title and falls back to the alt text.
 

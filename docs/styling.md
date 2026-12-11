@@ -4,13 +4,14 @@ The site is styled with hand-written CSS files and a small set of colour tokens,
 
 ## Structure
 
-Plain CSS with two CSS modules; no framework. The stylesheets descend from a Ghost blog theme (`ghost.css`, the Muli font, `.post-content` classes) and an HTML5 UP template (`.row.gtr-uniform`, `.col-6`, `.actions`, `.button.primary.fit`).
+Plain CSS, with CSS modules for the redesigned sections and pages; no framework. The stylesheets descend from a Ghost blog theme (`ghost.css`, the Muli font, `.post-content` classes) and an HTML5 UP template (`.row.gtr-uniform`, `.col-6`, `.actions`, `.button.primary.fit`).
 
 - `src/styles/normalize.css`: reset.
 - `src/styles/css/vars.css`: colour tokens, fonts, breakpoints, sizes.
 - `src/styles/css/screens/main.css`: entry file; imports `vars.css` and `components/*.css`, then layout, nav and post styles.
 - `src/styles/css/components/`: global, ghost, lists, grid, tables, forms, buttons, actions, hamburger, animations, scrollbar, toggle-button, `core/tooltip.css`, `core/accordion.css`.
-- `src/styles/css/screens/home/`: intro, about and experience section files; `projects-section.module.css` and `skillset-section.module.css` are CSS modules imported as `import * as Styles`.
+- `src/styles/css/screens/home/`: `home-sections.module.css` (shared cards, pills, section titles and text links, also used by the Experience, Open Source and Beyond Work pages), `intro-about.module.css`, `skillset-section.module.css`, `projects-section.module.css`, plus the plain files of the pre-redesign sections (intro, about, experience) and `index.css`.
+- `src/styles/css/screens/`: `collection-page.module.css` (shared page layout for Experience, Open Source and Beyond Work), `experience-page.module.css`, `opensource-page.module.css`, `opensource-calendar.module.css`, `beyond-work.module.css`. CSS modules are imported as `import * as Styles` (or `Home` / `Page` for the shared ones).
 - `src/styles/css/screens/blog/`, `screens/contact.css`.
 - Each section file starts with `@import "../vars.css"`; `postcss-easy-import` inlines the imports.
 

@@ -12,6 +12,6 @@ This layout follows the [official configuration reference](https://learn.chatgpt
 
 ## Current work
 
-The [design brief](handoffs/design-concept.md) asks for concepts before site implementation. The [concept gallery](handoffs/concepts/index.html) and [design notes](handoffs/concepts/README.md) hold the current exploration and review evidence. The owner has not yet selected a direction.
+The design exploration is finished. The owner chose directions from the [design brief](handoffs/design-concept.md), [concept gallery](handoffs/concepts/index.html) and [intro/about options](handoffs/intro-about/index.html), and the result is built: the redesigned Home, Experience, Open Source and Beyond Work pages were released in November 2026, along with the build-time GitHub contribution calendar. Those handoff files are background now; the code in `src/` and the docs in this folder describe the current site. New work is ordinary implementation or content changes under the rules in `CLAUDE.md` and `working-agreement.md`.
 
 Keep work on the checked-out branch, leave changes uncommitted, and do not publish unless asked. The owner currently ignores `chat.txt` and `docs/handoffs/` in Git; leave that preference alone. If a later task is to commit a handoff, explicitly account for those ignored paths rather than silently assuming they will be included.
