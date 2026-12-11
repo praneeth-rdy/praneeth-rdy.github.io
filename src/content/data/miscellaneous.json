@@ -1,9 +1,23 @@
 {
   "experience": [
     {
+      "org": "Stealth Startup",
+      "orgLogo": "../images/org-logos/stealth-startup-logo.jpeg",
+      "status": "Present",
+      "kind": "full-time",
+      "tags": [],
+      "roles": [
+        {
+          "title": "Founding Engineer",
+          "start": "Dec '26",
+          "end": "Present"
+        }
+      ]
+    },
+    {
       "org": "Trumio Inc.",
       "orgLogo": "../images/org-logos/trumio-logo.jpeg",
-      "status": "Present",
+      "status": "Completed",
       "kind": "full-time",
       "returnOffer": true,
       "tags": [
@@ -18,7 +32,7 @@
         {
           "title": "AI Systems Engineering Lead",
           "start": "May '26",
-          "end": "Present"
+          "end": "Nov '26"
         },
         {
           "title": "Software Engineering Lead",
