@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>share-blog-1200x630</title>
+    <!-- Share image (og:image) for a blog post, from the brand book v1.0 kit.
+     Replace {{MONTH_YEAR}} with the post's frontmatter date (e.g. November 2026)
+     and {{TITLE}} with its title, then export at 1200 x 630 and save the PNG as
+     src/content/blogs/<slug>/share.png. From the repo root:
+       "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+         --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 \
+         --screenshot=src/content/blogs/<slug>/share.png file:///path/to/filled.html
+     (Or open it in Chrome: DevTools > device toolbar > 1200 x 630 > "Capture screenshot".) -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        background: #ccc;
+      }
+      .c {
+        position: relative;
+        overflow: hidden;
+        font-family: Mulish, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .pa {
+        background: #f8f8f8;
+        color: #131313;
+      }
+      .ik {
+        background: #131313;
+        color: #f8f8f8;
+      }
+      .wm {
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+        line-height: 1;
+      }
+      .wm i {
+        display: inline-block;
+        width: 0.62em;
+        height: 0.1em;
+        background: currentColor;
+        margin-left: 0.08em;
+      }
+      .ik .wm i {
+        background: #dddddd;
+      }
+      .bar {
+        position: absolute;
+        inset: 0 0 auto;
+        background: #3eb0ef;
+      }
+      .ft {
+        position: absolute;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        color: #5e5e5e;
+      }
+      .ik .ft {
+        color: #b5b9bd;
+      }
+      .eb {
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #5e5e5e;
+      }
+      .c {
+        width: 1200px;
+        height: 630px;
+      }
+      #canvas {
+        background: #f8f8f8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="c" id="canvas">
+      <div class="bar" style="height: 6px"></div>
+      <div style="position: absolute; left: 84px; right: 84px; top: 96px">
+        <p class="eb" style="font-size: 22px">Blog &middot; {{MONTH_YEAR}}</p>
+        <p
+          style="
+            font-size: 80px;
+            font-weight: 800;
+            color: #131313;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-top: 30px;
+          "
+        >
+          {{TITLE}}
+        </p>
+      </div>
+      <div
+        class="ft"
+        style="left: 84px; right: 84px; bottom: 66px; font-size: 26px"
+      >
+        <span class="wm" style="font-size: 32px; color: #131313"
+          >&gt; praneeth-rdy<i></i></span
+        ><span>praneeth-rdy.com/blog</span>
+      </div>
+    </div>
+  </body>
+</html>

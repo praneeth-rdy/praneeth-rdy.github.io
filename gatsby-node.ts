@@ -329,6 +329,9 @@ export const createPages: GatsbyNode["createPages"] = async ({
       context: {
         // fields.slug is added to every MarkdownRemark node in onCreateNode.
         slug: post.node.fields!.slug,
+        // The post's folder under src/content/blogs (the slug without its
+        // slashes); the template looks up the folder's share.png with it.
+        directory: post.node.fields!.slug!.replace(/^\/|\/$/g, ""),
         previous,
         next,
       },

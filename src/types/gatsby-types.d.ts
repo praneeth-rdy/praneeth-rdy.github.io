@@ -4019,10 +4019,11 @@ type BlogPageQuery = { readonly site: { readonly siteMetadata: { readonly descri
 
 type BlogPostBySlugQueryVariables = Exact<{
   slug: Scalars['String'];
+  directory: Scalars['String'];
 }>;
 
 
-type BlogPostBySlugQuery = { readonly markdownRemark: { readonly id: string, readonly excerpt: string | null, readonly html: string | null, readonly frontmatter: { readonly title: string | null, readonly date: string | null, readonly subtext: string | null, readonly description: string | null, readonly isoDate: string | null } | null } | null };
+type BlogPostBySlugQuery = { readonly markdownRemark: { readonly id: string, readonly excerpt: string | null, readonly html: string | null, readonly frontmatter: { readonly title: string | null, readonly date: string | null, readonly subtext: string | null, readonly description: string | null, readonly isoDate: string | null } | null } | null, readonly shareImage: { readonly publicURL: string | null } | null };
 
 type ElementsPageQueryVariables = Exact<{ [key: string]: never; }>;
 

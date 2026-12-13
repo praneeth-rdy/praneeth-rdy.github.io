@@ -47,6 +47,9 @@ export const Head: HeadFC<Queries.BlogPostBySlugQuery> = ({
     }
     pathname={location.pathname}
     type={SeoType.Article}
+    // The post's own 1200 x 630 card (share.png beside index.md), if it has
+    // one; Seo falls back to the site-wide card otherwise.
+    image={data.shareImage?.publicURL}
   >
     <meta
       property="article:published_time"
@@ -56,7 +59,7 @@ export const Head: HeadFC<Queries.BlogPostBySlugQuery> = ({
 )
 
 export const pageQuery = graphql`
-  query BlogPostBySlug($slug: String!) {
+  query BlogPostBySlug($slug: String!, $directory: String!) {
     markdownRemark(fields: { slug: { eq: $slug } }) {
       id
       excerpt(pruneLength: 160)
@@ -68,6 +71,14 @@ export const pageQuery = graphql`
         subtext
         description
       }
+    }
+    shareImage: file(
+      sourceInstanceName: { eq: "blogs" }
+      relativeDirectory: { eq: $directory }
+      name: { eq: "share" }
+      extension: { eq: "png" }
+    ) {
+      publicURL
     }
   }
 `
