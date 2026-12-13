@@ -27,3 +27,16 @@ html.is-animating .transition-fade {
   transform: scale(1.035);
   transition: transform 0.3s ease;
 }
+
+/* Reduced motion (brand book v1.0): no entrance slide and no hover grow. */
+@media (prefers-reduced-motion: reduce) {
+  .transition-fade {
+    animation: none;
+    transform: none;
+  }
+  .grow,
+  .grow:hover {
+    transform: none;
+    transition: none;
+  }
+}

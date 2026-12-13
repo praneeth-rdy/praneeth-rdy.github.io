@@ -937,3 +937,15 @@ button.nav-burger:hover {
     transition: transform 0.5s cubic-bezier(0.4, 0.01, 0.165, 0.99);
   }
 }
+
+/* Reduced motion (brand book v1.0): the cursor stays visible but still, and
+   theme changes are instant. */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+  .cursor::after {
+    -webkit-animation: none;
+    animation: none;
+  }
+}
