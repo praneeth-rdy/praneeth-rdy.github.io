@@ -124,10 +124,11 @@ const config: GatsbyConfig = {
         name: siteConfig.name,
         short_name: siteConfig.shortName,
         start_url: siteConfig.prefix,
-        background_color: `#ffffff`,
-        theme_color: `#663399`,
+        background_color: `#f8f8f8`,
+        theme_color: `#f8f8f8`,
         display: `minimal-ui`,
-        icon: `src/content/images/website-icon.jpeg`,
+        // The brand's ">_" mark (brand book v1.0, favicon/icon-512.png).
+        icon: `src/content/images/brand/icon-512.png`,
       },
     },
     {
