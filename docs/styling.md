@@ -25,6 +25,10 @@ The site previously used the `postcss-color-function` plugin (`color(var(--x) l(
 
 The body carries `light` or `dark`; rules are written as `.light .x` and `.dark .x`. The class is set before hydration by the script in `gatsby-ssr.tsx` and afterwards by the theme provider. Theme-specific images use the `theme-light-only` and `theme-dark-only` helper classes in `global.css`.
 
+## Reduced motion
+
+Under `prefers-reduced-motion: reduce`, `components/animations.css` drops the entrance slide (`.transition-fade`) and the hover grow (`.grow`), and `screens/main.css` stops the header cursor blinking and the body's theme fade. The intro loader (inline CSS in `gatsby-ssr.tsx`) is not shown at all.
+
 ## Unused CSS removal
 
 Production builds run `gatsby-plugin-purgecss` over the built CSS with the source files as content. A class that only appears dynamically must appear literally somewhere in source or sit inside `/* ! purgecss start ignore */ ... /* ! purgecss end ignore */`; `components/core/tooltip.css` uses that pattern for its position variants. Selectors to re-check after CSS edits: `tooltip-top`, `expandable-text`, `.primary`, `.loading`, `site-head-open`, `.night`, `nav-current`, `scroll-to-top-btn`, the experience status and type tags.

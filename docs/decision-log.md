@@ -31,6 +31,19 @@ A dated record of the decisions made with the owner and why, so settled question
 - The planned Open Source page will sit in the navigation between Home and Blog.
 - Documentation for the project (this folder) was written so that any new engineer can take over.
 
+## 2026-12-13: brand book v1.0 adopted
+
+The owner had a brand book written from the site as it already looks (the prompt logo "> praneeth-rdy" with its blinking cursor, ink and paper with one sky accent, Muli/Mulish). The site was brought in line where it differed:
+
+- **Domain.** The site's own URL is now praneeth-rdy.com everywhere (canonical links, share links, sitemap). It had still said praneeth-rdy.github.io.
+- **Contact email.** hi@praneeth-rdy.com replaces the personal Gmail address on the site.
+- **Icons.** The browser tab icon and app icon are now the brand's ">_" mark instead of a generic briefcase, and the app colour is the paper grey instead of Gatsby's default purple.
+- **Link previews.** Shared links show a 1200 × 630 card with the logo, name, headshot and motto instead of the bare portrait photo. Each blog post has its own card with its title and month. The old share photo was removed (it also carried location data).
+- **Email signature.** The portrait used in email signatures is served from the site at a fixed address.
+- **Reduced motion.** Visitors who ask their device for less motion get no entrance slide, no hover grow and a still cursor.
+- **Intro loader.** The brand's typing logo plays as a short full-screen loader (about a second) on the first page of each visit, never again in the same session, and never for reduced motion.
+- **Deliberately not adopted** (the brand book is being updated to match): sentence-case buttons and headings, rewording the CapAe description, a single focus-outline style, the 0.25 s theme fade, JetBrains Mono, the brand's extra design tokens and new icon drawings, the maskable app icon and a dark theme colour.
+
 ## For engineers
 
 - Framework targets: Gatsby 5.16, React 18 (not 19, for plugin compatibility), TypeScript strict. TypeScript resolved to 7.0.2 and was kept; the build strips types, so it has no effect on output.

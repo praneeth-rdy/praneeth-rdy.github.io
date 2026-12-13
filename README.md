@@ -1,6 +1,6 @@
 # Praneeth Reddy Kolanu — Portfolio
 
-Live site: https://praneeth-rdy.github.io
+Live site: https://praneeth-rdy.com
 
 My personal portfolio and blog. It is a static site built with Gatsby 5, React 18 and TypeScript, styled with plain CSS, and deployed to GitHub Pages.
 
@@ -122,9 +122,9 @@ Categories are collected automatically for the filter buttons.
 ### Other bits
 
 - Name, social links and email: `siteConfig.ts`.
-- Share image for social previews: `src/content/images/home/dp.jpg` (referenced in `src/components/Seo.tsx`).
+- Share images for social previews: `src/content/images/share/share-home.png` for the site, and `share.png` beside each blog post's `index.md` (template: `docs/brand/share-blog-template.html`).
 - Sitemap: generated at `/sitemap-index.xml`; placeholder pages are excluded in `gatsby-config.ts`.
-- Resume: replace the PDF in `static/` and update the filename in `src/components/home/IntroSection.tsx`.
+- Resume: replace the PDF in `static/` and update the filename in `src/components/home/IntroAboutSection.tsx`.
 - Contact form endpoint: `contactFormEndpoint` in `siteConfig.ts`.
 - Analytics: the GA4 measurement ID in `gatsby-config.ts`.
 

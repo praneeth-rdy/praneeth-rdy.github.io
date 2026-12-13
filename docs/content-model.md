@@ -10,7 +10,7 @@ All of the site's content lives in files under `src/content/`. Changing content 
 - **Open source**: the Open Source page's intro, a quote, the programs taken part in (each with a link to the program), my own repositories and contributions to other projects. Star and fork counts and the contribution calendar come from GitHub automatically at build time. Until the contributions list has entries, that block shows a dashed note. The home page shows the repositories in a strip.
 - **Beyond work**: one entry per activity (currently boxing, artwork, guitar, volleyball and NSS volunteering) with when, a summary, a "moment to keep", optional photos and links. An entry can be marked as archive (shown with an "Archive" label) or ask for its photos to be shown whole instead of cropped. An activity without photos shows two "Photo" placeholder tiles.
 - **Blog posts**: one folder per post containing the text and its images. The blog page lists posts newest first with category filter buttons made from the posts' categories; the home page shows the two newest.
-- **Fixed assets**: the resume PDF, the site icon and the share image used for social previews.
+- **Fixed assets**: the resume PDF, the site icons (the brand's ">_" mark), the email signature photo and the share images used for social previews (a site card, plus one card per blog post).
 
 ## Where it lives
 
@@ -22,7 +22,8 @@ All of the site's content lives in files under `src/content/`. Changing content 
 | Blog posts                                                        | `src/content/blogs/<post-name>/index.md` plus images beside it |
 | Images for the home page, organisations, projects, skills, stacks | `src/content/images/` in matching folders                      |
 | Project placeholder cover                                         | `src/content/images/project-placeholder.png`                   |
-| Resume PDF, site icon, robots file                                | `static/`                                                      |
+| Resume PDF, favicons, robots file, email signature photo          | `static/`                                                      |
+| Site share card, app icon source                                  | `src/content/images/share/`, `src/content/images/brand/`       |
 | Name, links, email shown across the site                          | `siteConfig.ts`                                                |
 
 ## How to make common changes
@@ -31,7 +32,7 @@ All of the site's content lives in files under `src/content/`. Changing content 
 
 **Add or change a skill.** Add two logo files (light and dark) to `src/content/images/skills/`, or one file if it reads well on both backgrounds, and add an entry with the name, both file names and the website. Logos are rendered from official brand artwork; see the licence table below before adding one.
 
-**Write a blog post.** Create a folder named after the URL you want (for example `my-boxing-journey` gives `/blog/my-boxing-journey/`), add `index.md` with the header fields shown below, and put images in the same folder with a caption in the image title. Preview locally before publishing.
+**Write a blog post.** Create a folder named after the URL you want (for example `my-boxing-journey` gives `/blog/my-boxing-journey/`), add `index.md` with the header fields shown below, and put images in the same folder with a caption in the image title. Add a share card as `share.png` in the same folder: fill in the title and month in `docs/brand/share-blog-template.html` and export it at 1200 × 630 (the steps are in the file). Without one, the post shares the site card. Preview locally before publishing.
 
 **Hide a post.** Add `is_archived: true` to its header. The post disappears from the site, the list, the filters and the sitemap, and its page is no longer generated. Remove the line to bring it back.
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository holds Praneeth Reddy Kolanu's personal website, live at https://praneeth-rdy.github.io. The site is a portfolio and a blog. The home page introduces Praneeth with a short bio and portrait, offers the resume for download, and summarises current experience, featured projects, the latest blog posts, open-source repositories and a row of technology logos. Separate pages cover experience, open-source work (including a GitHub contribution calendar) and life beyond work. The blog holds longer posts on productivity, career and personal interests. A contact page sends messages to Praneeth through a form.
+This repository holds Praneeth Reddy Kolanu's personal website, live at https://praneeth-rdy.com. The site is a portfolio and a blog. The home page introduces Praneeth with a short bio and portrait, offers the resume for download, and summarises current experience, featured projects, the latest blog posts, open-source repositories and a row of technology logos. Separate pages cover experience, open-source work (including a GitHub contribution calendar) and life beyond work. The blog holds longer posts on productivity, career and personal interests. A contact page sends messages to Praneeth through a form.
 
 The site has no server and no database. Everything a visitor sees is generated ahead of time from files in this repository, then published as static pages. That makes it cheap to host and hard to break, but it also means every change goes through the same path: edit a file, check the result, publish.
 
@@ -18,6 +18,8 @@ The site has no server and no database. Everything a visitor sees is generated a
 - `decision-log.md`: dated record of decisions and the reasons behind them.
 - `known-issues.md`: what is missing, waiting on the owner, or easy to trip over.
 - `working-agreement.md`: how changes are planned, implemented, reviewed and verified.
+- `email-signature.md`: the email signature photo served from `static/email/`, which must never move.
+- `brand/share-blog-template.html`: the brand template for blog share cards.
 - `agent-setup.md`: shared agent entry points, Codex configuration and the owner-mediated conversation in `chat.txt`.
 
 ## Technical docs
