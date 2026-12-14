@@ -9,6 +9,20 @@ Personal portfolio + blog for Praneeth Reddy Kolanu. Gatsby 5 / React 18 static 
 - Commit style: conventional prefixes already used in history (`feat:`, `fix:`, `refactor:`, `content:`, `chore:`).
 - Only commit or push when asked. Work happens directly on `main`, and every push to `main` deploys the live site, so a push is a release.
 - Visual fidelity matters: the site's look is intentional. Do not change rendered output unless the task asks for it.
+- Content under the owner's name (bios, experience entries, descriptions, tags, blog posts, image metadata) uses only facts the owner supplied. Leave a field empty and ask rather than invent it.
+- After a push, confirm the deploy run succeeded and the live site shows the change.
+- When a task touches several concerns, commit them separately (one conventional commit per concern), never bundling unrelated files.
+- Files in `static/` and images served via `publicURL` are published byte-for-byte, metadata included. Check for location or camera data before adding a photo, and only keep it if the owner asked for it.
+
+## Brand
+
+The site follows the praneeth-rdy brand book v1.0 (adopted 13 Dec 2026; decisions in `docs/decision-log.md`): the prompt logo "> praneeth-rdy" with a blinking cursor, ink `#131313` on paper `#f8f8f8`, one sky `#3eb0ef` accent, link blue `#086b9f`, Muli/Mulish, first-person plain voice, no hype words. New work should follow it. Deliberate exceptions the owner chose, which the brand book now records:
+
+- Title case stays where the site already uses it ("View Resume", "My Recent Blogs", "Contact Form"); sentence case is the default for new copy.
+- The CapAe project description keeps its own wording.
+- Focus styles stay per component; anything new needs a visible focus ring.
+- The typing logo runs as the site-wide intro loader (first page of each visit), not a home-only animation.
+- The site keeps its own tokens in `vars.css`, its `LineIcon` drawings, the Menlo code font, the 0.3s theme fade and a single light manifest `theme_color`.
 
 ## Other docs and agents
 
@@ -28,6 +42,7 @@ yarn typecheck        # tsc --noEmit (strict); must pass before committing
 yarn format           # prettier over src/**/*.{js,jsx,ts,tsx}, gatsby-*.{ts,tsx}, siteConfig.ts
 ```
 
+- On the owner's machine `yarn` may not be on `PATH`; use `corepack yarn <script>` (Yarn 1.22 via Corepack) in that case.
 - Never run `gatsby build` while `gatsby develop` is running (or two of either). They share `.cache`, and the result is random failures such as "Couldn't find temp query result" or "Can't resolve .cache/static-entry". Stop the dev server, `yarn clean`, then build.
 - The `develop` and `build` scripts set `NODE_OPTIONS=--disable-warning=DEP0040`. Without it, Node 22 prints a harmless `punycode` deprecation warning from a transitive dependency (`tr46`/`whatwg-url`) that Gatsby's logger shows as `ERROR UNKNOWN`. Running `npx gatsby develop` directly still shows it.
 - Prettier 3 config in `.prettierrc`: no semicolons, double quotes, 2-space, trailing commas es5, `arrowParens: avoid`.
