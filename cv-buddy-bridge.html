@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>CV Buddy draft bridge</title>
+  <script>
+    // CV Buddy moved from praneeth-rdy.com/CV-Buddy/ to cvbuddy.praneeth-rdy.com, a different
+    // origin with its own browser storage. Loaded in a hidden frame there, this page hands over
+    // drafts saved at the old address. postMessage targets that origin only, so if any other
+    // site frames this page, nothing is sent.
+    ;(function () {
+      var NEW_ORIGIN = "https://cvbuddy.praneeth-rdy.com"
+      if (window.parent === window) return
+      var drafts = {}
+      try {
+        ;["iitkgpCvData", "iitmCvData", "iitbCvData"].forEach(function (key) {
+          ;[key, key + ":beforeReset"].forEach(function (k) {
+            var value = localStorage.getItem(k)
+            if (value !== null) drafts[k] = value
+          })
+        })
+      } catch (e) {}
+      window.parent.postMessage(
+        { type: "cvbuddy-drafts", drafts: drafts },
+        NEW_ORIGIN
+      )
+    })()
+  </script>
+</html>
